@@ -1,0 +1,125 @@
+/* Medieval Chess — marketing site styles (self-contained, no external assets) */
+:root{
+  --parchment:#f2e8cf;
+  --parchment-dim:#e7d9b4;
+  --ink:#2a1a08;
+  --ink-soft:#4a3517;
+  --green:#1e4634;
+  --green-deep:#12291e;
+  --gold:#c9a227;
+  --gold-bright:#e8c84a;
+  --brown:#6b4423;
+  --card:#fbf5e0;
+  --shadow:0 10px 30px rgba(18,41,30,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Georgia,'Times New Roman',serif;
+  background:var(--parchment);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+a:hover{color:var(--brown)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* ---------- header / nav ---------- */
+header.site{
+  background:linear-gradient(180deg,var(--green-deep),var(--green));
+  border-bottom:4px solid var(--gold);
+  position:sticky;top:0;z-index:50;
+}
+.nav{display:flex;align-items:center;gap:16px;padding:10px 20px;max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--parchment)}
+.brand img{width:44px;height:44px;border-radius:10px;border:2px solid var(--gold)}
+.brand span{font-size:1.25rem;letter-spacing:.12em;color:var(--gold-bright);font-variant:small-caps}
+.nav-links{margin-left:auto;display:flex;gap:22px;list-style:none}
+.nav-links a{color:var(--parchment);text-decoration:none;font-size:.98rem;letter-spacing:.04em}
+.nav-links a:hover{color:var(--gold-bright)}
+.nav-toggle{display:none;margin-left:auto;background:none;border:2px solid var(--gold);border-radius:8px;color:var(--gold-bright);font-size:1.2rem;padding:4px 12px;cursor:pointer}
+@media (max-width:640px){
+  .nav-toggle{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--green-deep);flex-direction:column;padding:14px 20px;gap:14px;border-bottom:4px solid var(--gold)}
+  .nav-links.open{display:flex}
+  .brand span{font-size:1.05rem}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(ellipse at 50% -20%,rgba(201,162,39,.35),transparent 60%),
+    linear-gradient(180deg,var(--green) 0%,var(--green-deep) 100%);
+  color:var(--parchment);
+  text-align:center;
+  padding:64px 20px 72px;
+  border-bottom:4px solid var(--gold);
+}
+.hero .icon{width:132px;height:132px;margin:0 auto 22px;border-radius:26px;border:3px solid var(--gold);box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(2.4rem,7vw,4rem);letter-spacing:.14em;font-variant:small-caps;color:var(--gold-bright);line-height:1.1}
+.hero .tagline{font-style:italic;font-size:clamp(1.1rem,3vw,1.45rem);color:var(--parchment);margin-top:10px}
+.hero .rule{width:220px;height:2px;background:var(--gold);margin:26px auto}
+.hero p.lede{max-width:640px;margin:0 auto;font-size:1.05rem;color:var(--parchment-dim)}
+.status-badge{
+  display:inline-block;margin-top:28px;background:var(--parchment);color:var(--green-deep);
+  border:2px solid var(--gold);border-radius:999px;padding:10px 22px;font-weight:bold;letter-spacing:.03em;
+  box-shadow:var(--shadow);font-size:.98rem;
+}
+.status-badge .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
+
+/* ---------- sections ---------- */
+section{padding:56px 0}
+section.alt{background:var(--parchment-dim)}
+h2{font-size:clamp(1.7rem,4.5vw,2.3rem);font-variant:small-caps;letter-spacing:.08em;color:var(--green-deep);text-align:center;margin-bottom:8px}
+h2 + .sub{text-align:center;color:var(--ink-soft);font-style:italic;margin-bottom:34px}
+h3{color:var(--green);font-variant:small-caps;letter-spacing:.05em;margin-bottom:6px}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.feature{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:24px;box-shadow:0 4px 14px rgba(18,41,30,.12)}
+.feature .glyph{font-size:1.7rem;color:var(--gold);line-height:1;margin-bottom:10px}
+.feature p{color:var(--ink-soft);font-size:.98rem}
+
+/* video */
+.video-frame{
+  position:relative;max-width:760px;margin:0 auto;aspect-ratio:16/9;background:#000;
+  border:3px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
+}
+.video-frame img{width:100%;height:100%;object-fit:cover;opacity:.92}
+.video-frame .poster-label{
+  position:absolute;inset:auto 0 0 0;background:rgba(18,41,30,.85);color:var(--parchment);
+  text-align:center;padding:10px;font-style:italic;font-size:.95rem;
+}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+.shot{background:var(--card);border:2px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(18,41,30,.12)}
+.shot img{width:100%;aspect-ratio:1008/2244;object-fit:cover}
+.shot figcaption{padding:10px 12px;font-size:.92rem;color:var(--ink-soft);text-align:center;font-style:italic}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+.faq details{background:var(--card);border:2px solid var(--gold);border-radius:12px;margin-bottom:12px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:bold;color:var(--green-deep);padding:16px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--gold);font-size:1.3rem;line-height:1}
+.faq details[open ] summary::after{content:"\2013"}
+.faq details p{padding:0 0 16px;color:var(--ink-soft)}
+
+/* legal pages */
+.legal{max-width:780px;margin:0 auto;padding:48px 20px 64px}
+.legal h1{font-size:2rem;font-variant:small-caps;letter-spacing:.06em;color:var(--green-deep);margin-bottom:6px}
+.legal .dated{color:var(--ink-soft);font-style:italic;margin-bottom:28px}
+.legal h2{font-size:1.25rem;text-align:left;margin:26px 0 8px}
+.legal p,.legal li{color:var(--ink-soft);margin-bottom:10px}
+.legal ul{padding-left:22px}
+
+/* footer */
+footer.site{background:var(--green-deep);color:var(--parchment-dim);border-top:4px solid var(--gold);padding:36px 20px;text-align:center}
+footer.site nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-bottom:16px}
+footer.site a{color:var(--parchment);text-decoration:none}
+footer.site a:hover{color:var(--gold-bright)}
+footer.site .fine{font-size:.88rem;color:#b9a86f}

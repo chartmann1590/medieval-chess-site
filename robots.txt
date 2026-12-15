@@ -1,0 +1,6 @@
+# Medieval Chess — robots.txt
+# Replace https://chartmann1590.github.io/medieval-chess-site with the site's real base URL (no trailing slash) before publishing.
+User-agent: *
+Allow: /
+
+Sitemap: https://chartmann1590.github.io/medieval-chess-site/sitemap.xml
